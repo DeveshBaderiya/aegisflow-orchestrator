@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AegisFlow — Autonomous Multi-Agent Ops Orchestrator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="pill">Zyrelyx Global AI Hackathon · Multi-Agent Orchestration</span>
+      <h1>AegisFlow Incident &amp; Remediation Engine</h1>
+    </div>
+    <div class="preset-bar">
+      <button type="button" data-preset="db_pool">DB Pool Exhaustion</button>
+      <button type="button" data-preset="canary_oom">Canary OOMKill</button>
+      <button type="button" data-preset="auth_429">Auth 429 Storm</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-labelledby="inc-heading">
+      <h2 id="inc-heading">Trigger Autonomous Multi-Agent Triage</h2>
+      <form id="inc-form" class="form-grid" novalidate>
+        <div class="field">
+          <label for="svc">Service</label>
+          <select id="svc" name="service">
+            <option value="payments-api">payments-api</option>
+            <option value="gateway-edge">gateway-edge</option>
+            <option value="auth-service">auth-service</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sev">Severity</label>
+          <select id="sev" name="severity">
+            <option value="SEV-1">SEV-1</option>
+            <option value="SEV-2">SEV-2</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="override-act">Guardrail Test Override (optional)</label>
+          <select id="override-act" name="proposed_override_action">
+            <option value="">Use Agent Recommendation</option>
+            <option value="drop_primary_database">Destructive: drop_primary_database</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="log-text">Raw Alert / Log Payload</label>
+          <textarea id="log-text" rows="2" required>2026-12-09T16:00Z ERROR payments-api: SQLSTATE 53300 connection pool exhausted across 18 checkout workers.</textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn-primary">Run 5-Agent Orchestration</button>
+          <label class="inline"><input type="checkbox" id="flake-toggle"> Simulate Transient Telemetry Retry</label>
+        </div>
+      </form>
+    </section>
+
+    <section class="split">
+      <article class="card" aria-labelledby="trace-heading">
+        <h2 id="trace-heading">Latest Agent Execution Trace</h2>
+        <div id="latest-summary" class="summary-box">Trigger a scenario or submit an incident to inspect the 5-agent trace.</div>
+        <ol id="trace-list" class="trace-list"></ol>
+      </article>
+
+      <article class="card" aria-labelledby="runs-heading">
+        <h2 id="runs-heading">SQLite Persistent Run Ledger</h2>
+        <div tabindex="0" role="region" aria-labelledby="runs-heading" class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Run ID</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Conf</th>
+              </tr>
+            </thead>
+            <tbody id="runs-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
